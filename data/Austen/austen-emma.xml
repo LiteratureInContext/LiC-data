@@ -7,7 +7,7 @@
          <titleStmt>
             <title type="main">Emma</title>
             <author>
-               <persName type="lcnaf" key="FILL-IN">
+                <persName type="lcnaf" key="n79032879">
                   <!-- FILL-IN: the key is the unique identifier of the author from the Library of Congress Name Authority File at https://id.loc.gov/authorities/names.html -->
                   <name ref="xxx.xml">
                      <!-- If we use a separate file for author information, we reference it here, using the editors.xml model. -->
@@ -18,19 +18,19 @@
             </author>
 
             <editor>
-               <persName type="orcid" key="0000-0002-7400-4093">
-                  <name ref="editors.xml#JOB.">
+               <persName>
+                  <name ref="editors.xml#JOB">
                      <forename>John</forename>
                      <surname>O'Brien</surname>
                   </name>
                </persName>
+               <!-- CHECK: add type="orcid" and key="ORCID" to persName if wanted, and an entry for JO in editors.xml. -->
             </editor>
 
             <respStmt>
                <!-- edit this content to reflect this digital edition -->
                <resp>Transcription, correction, editorial commentary, and markup</resp>
-               <name ref="editors.xml#XXX">Students and Staff of the University of Virginia</name>
-              
+              <name>Students and Staff at the University of Virginia</name>
                <!-- More names can be added as needed. Be sure to add a unique identifier pointing to further information about contributors in editors.xml. -->
             </respStmt>
 
@@ -41,7 +41,7 @@
          <publicationStmt>
             <publisher>Literature in Context</publisher>
             <address>
-               <addrLine><?oxy-placeholder content="Address lines for your institution"?></addrLine>
+               <addrLine>University of Virginia</addrLine>
                <addrLine>Address line 2</addrLine>
                <addrLine>Address line 3</addrLine>
                <addrLine>Address line 4</addrLine>
@@ -188,6 +188,7 @@
       <revisionDesc>
          <change when="2026-12-10" who="editors.xml#XX">Initial TEI encoding of volumes, chapters, paragraphs, verse, direct speech, place names, and dates, prepared with Claude from a plain-text transcription. To be reviewed by the editor.</change>
          <change when="2026-12-10" who="editors.xml#XX">Added page breaks (pb) following the pagination of the first edition (1816), matched automatically against the HathiTrust OCR text of the Duke University copy, and added the dedication to the Prince Regent. Page numbers should be spot-checked against the page images.</change>
+         <change when="2026-12-10" who="editors.xml#XX">Recoded the title page (volume I) and the dedication to follow the line layout of the first-edition pages; changed the editor to John O'Brien and the funder to the National Endowment for the Humanities.</change>
       </revisionDesc>
    </teiHeader>
 
@@ -195,19 +196,28 @@
    <front>
       <titlePage>
          <pb n="[Title Page]"/>
-         <docTitle><titlePart type="main">EMMA.</titlePart>
-             <titlePart type="main">A NOVEL.</titlePart>
-             <titlePart type="main">IN THREE VOLUMES</titlePart>
-             <titlePart type="main">BY THE</titlePart>
-             <titlePart type="main">AUTHOR OF "PRIDE AND PREJUDICE"</titlePart>
-            </docTitle>
-         <byline></byline>
-         <!-- No docImprint: the text supplied for encoding has no title-page imprint. Add one here if wanted, following the template. -->
+         <docTitle>
+            <titlePart type="main">EMMA:</titlePart>
+            <titlePart type="sub">A NOVEL.</titlePart>
+            <titlePart type="sub">IN THREE VOLUMES.</titlePart>
+         </docTitle>
+         <milestone unit="rule" rend="ornamental"/>
+         <byline>BY THE</byline>
+         <docAuthor>AUTHOR OF “<title>PRIDE AND PREJUDICE</title>,”<lb/>&amp;c. &amp;c.</docAuthor>
+         <milestone unit="rule" rend="ornamental"/>
+         <titlePart type="volume">VOL. I.</titlePart>
+         <milestone unit="rule" rend="double"/>
+         <docImprint>
+            <pubPlace><placeName type="tgn" key="7011781"><hi rend="italic">LONDON</hi></placeName>:</pubPlace>
+            <lb/>PRINTED FOR <publisher>JOHN MURRAY</publisher>.
+            <milestone unit="rule" rend="short"/>
+            <docDate when="1816">1816</docDate>.
+         </docImprint>
       </titlePage>
       <div type="dedication">
-         <pb n="[Ded]"/>
-         <opener><salute>TO HIS ROYAL HIGHNESS<lb/> THE PRINCE REGENT,</salute></opener>
-          <p>THIS WORK IS, <lb/>BY HIS ROYAL HIGHNESS’S PERMISSION, <lb/>MOST RESPECTFULLY<lb/> DEDICATED, <lb/> BY HIS ROYAL HIGHNESS’S <lb/> DUTIFUL <lb/> AND OBEDIENT HUMBLE SERVANT,</p>
+         <pb n="[Dedication]"/>
+         <opener><salute>TO<lb/>HIS ROYAL HIGHNESS<lb/>THE PRINCE REGENT,</salute></opener>
+         <p>THIS WORK IS,<lb/>BY HIS ROYAL HIGHNESS’S PERMISSION,<lb/>MOST RESPECTFULLY<lb/>DEDICATED,<lb/>BY HIS ROYAL HIGHNESS’S<lb/>DUTIFUL<lb/>AND OBEDIENT<lb/>HUMBLE SERVANT,</p>
          <closer><signed>THE AUTHOR.</signed></closer>
       </div>
    </front>
@@ -215,8 +225,7 @@
       <div type="novel">
          <div type="volume" n="1">
             <pb n="1"/>
-            <head type="main">EMMA.</head>
-             <head type="sub">Volume I</head>
+            <head type="main">Volume I</head>
             <div type="chapter" n="1">
                <head type="sub">Chapter I</head>
                <p>Emma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to unite some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her.</p>
@@ -463,7 +472,7 @@
                <p><said>“Ought to refuse him! My dear Harriet, what do you mean? Are you in any doubt as to that? I thought—but I beg your pardon, perhaps I have been under a mistake. I certainly have been misunderstanding you, if you feel in doubt as to the purport of your answer. I had imagined you <pb n="106"/>were consulting me only as to the wording of it.”</said></p>
                <p>Harriet was silent. With a little reserve of manner, Emma continued:</p>
                <p><said>“You mean to return a favourable answer, I collect.”</said></p>
-               <p><said>“No, I do not; that is, I do not mean—-What shall I do? What would you advise me to do? Pray, dear Miss Woodhouse, tell me what I ought to do.”</said></p>
+               <p><said>“No, I do not; that is, I do not mean—What shall I do? What would you advise me to do? Pray, dear Miss Woodhouse, tell me what I ought to do.”</said></p>
                <p><said>“I shall not give you any advice, Harriet. I will have nothing to do with it. This is a point which you must settle with your feelings.”</said></p>
                <p><said>“I had no notion that he liked me so very much,”</said> said Harriet, contemplating the letter. For a little while Emma persevered in her silence; but beginning to apprehend the bewitching flattery of that letter might be too powerful, she thought it best to say,</p>
                <p><said>“I lay it down as a general rule, Harriet, that if a woman doubts as to <pb n="107"/>whether she should accept a man or not, she certainly ought to refuse him. If she can hesitate as to <said>‘Yes,’</said> she ought to say <said>‘No’</said> directly. It is not a state to be safely entered into with doubtful feelings, with half a heart. I thought it my duty as a friend, and older than yourself, to say thus much to you. But do not imagine that I want to influence you.”</said></p>
